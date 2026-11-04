@@ -1,0 +1,31 @@
+# Local environments and generated build products
+.venv/
+._stm_calib_env/
+venv/
+__pycache__/
+*.py[cod]
+build/
+dist/
+_MEI*/
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Machine-specific preferences, credentials and experimental data
+STM_appearance.json
+.env
+.env.*
+*.pem
+*.key
+*.mi
+*.gwy
+*.gsf
+*.npy
+*.npz
+*.tif
+*.tiff
+*.exe
+*.dll
+*.zip
+verification/
+stm_workbench/verification/

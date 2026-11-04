@@ -1,0 +1,63 @@
+{
+  "upload_date": "2026-11-04",
+  "repository": "TianzeHu123/Calibration",
+  "requested_visibility": "private",
+  "validation_runtime": {
+    "python": "3.12.14",
+    "system": "Windows"
+  },
+  "unit_test_command": "python -B -m unittest discover -s . -p \"test_stm*.py\" -v",
+  "tests_run": 169,
+  "tests_passed": 169,
+  "failures": 0,
+  "errors": 0,
+  "skipped_classes": [
+    {
+      "name": "test_stm_calib_processing.CalibrationProcessingNativeTests",
+      "test_methods": 2,
+      "reason": "Independent Gwyddion menu fixtures are not included because the NPZ contains measured STM data"
+    }
+  ],
+  "source_files_match_local_original": true,
+  "source_sha256": {
+    "stm_auto_detection.py": "ccd3f2da242addf8ff16ac4ebef9abb5e529f3b36d5217a7a600d366edcb9b68",
+    "stm_binary.py": "466be44aa769e0d7cc5f8dbfa810b54f8334c23790a874f37c5519a6a23867a9",
+    "stm_calibration.py": "34e2d468489ec7df8ae86728401871d366ab73b8ed58a36e0bb9c2c829975df1",
+    "stm_calib_processing.py": "342568f9fc4e899a9c214085f5f82e22b1bafca5205a27fb71e2fa96edcbfa05",
+    "stm_drift.py": "e6f47ace8996fda457cf596edacfe5ac25f5ac7cceb8bdaf7004c5ecf7099b11",
+    "stm_image_io.py": "75a633a9c9d3afab31d3913e29fa3fb3761c94144184dfb838dc8ff92b9afdae",
+    "stm_motion_ui.py": "8055dc8f3b2b6942808cc9fcba590fb8e4bdd6f06cdccc4d81cfadb25796f93f",
+    "stm_nonlinear.py": "601c51d5d9cfb3b436d848a7e65247d9dec18c33cfb45bbb69fcdb71c8c1bb14",
+    "stm_picolith.py": "0df7983356021cfd7a90bde7e7b8bad1825669da332ab74a8cb46b336d656e4b",
+    "stm_preconditioning.py": "b13dc29e6403670606d8a3b186d6b7b505a03439653cbfc871e9f620badef36e",
+    "stm_target_scaling.py": "bc20a705ba9dd4bae5e8a947167f8be692ffa3ca4760f43bd68991f38ac31fe7",
+    "stm_themes.py": "c40db1a6d986796b929131605ec71db27ce07584237f07f668917e16a7e4062e",
+    "stm_ui_language.py": "9465e1d12e76736c8814054c49dc21c4ea9e2b9d584aef1764709bf3abbb483a",
+    "stm_ui_translations.py": "31a42ce9dd2eb56432f7c240d11fa40af0ca2bbcd8033c7a9d19a0c8d65fcb47",
+    "STM_PICOLITH_Calibration_Exe_GUI.py": "9b2fef67193ce81807244ed1cfaaa8bef909b723db6b94a8ff70b02708ec590f",
+    "stm_workbench/__init__.py": "eff5dedc7a8c76baf5dad61b241cc245a88270d01c4d43f4e11f0c3a529375d9",
+    "stm_workbench/core.py": "1c3c8ba983f17ec61452dbbb36e83f7ae6d862e65554b7a8ef18e6bc439da462",
+    "stm_workbench/gwyddion_processing.py": "f5ebaf2be1bc590f14b22a509b5643274340d993a987e83ffe08433573a04e1d",
+    "stm_workbench/data_io.py": "fa9247f325bdef46a68b1ea561241c6f1be3b315f7c124f04699431556c26455",
+    "stm_workbench/mi_reader.py": "501dbf8d5355322b6670be8ff93415a92afa68fe25d234e4a168b74cc1919e25",
+    "stm_workbench/raster_reader.py": "9ac900037d6efb07fdd387b43a162416104873febdab52ab3f95e62c59e77bb3",
+    "stm_workbench/import_resize.py": "92cdb7c7d945a59d526b087a79be5d2187c813fc99b916efd20982c6a921431e"
+  },
+  "source_edits": "No application or test behavior changed for upload; documentation and dependency manifests added",
+  "existing_release": {
+    "filename": "STM_Calib_PicoLITH_2D_Auto.exe",
+    "size_bytes": 74365478,
+    "sha256": "29202522c6945219e78d48c504b2aec3b07d203753e20a21d2d52b9b5b031118",
+    "build_date": "2026-10-15",
+    "rebuilt_for_upload": false
+  },
+  "excluded": [
+    "raw STM/experimental images and arrays",
+    "real-image screenshots",
+    "old distributions",
+    "virtual environments",
+    "literature archive",
+    "original mixed-workspace Git history"
+  ],
+  "physical_write_read_validated": false
+}

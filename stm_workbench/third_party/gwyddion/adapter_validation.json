@@ -1,0 +1,102 @@
+{
+  "generated_utc": "2026-09-16T10:21:12.087753+00:00",
+  "passed": true,
+  "native_library_version": "2.60",
+  "native_library_path": "D:\\Program Files\\Gwyddion\\bin\\libgwyprocess2-0.dll",
+  "comparison": "Adapted pipeline versus independently executed process.dll menu level -> align_rows -> scars_remove; default unmasked rows/degree1 and both-polarity scars.",
+  "reference_fixture_sha256": "7943f6cb8538124982bfdcd1037e552d82a438ebd174c2f78318bbbd893c8e50",
+  "adapter_sha256": "eceac64e54415e4cf4d4a0d8107f45fdf5cb6e9a61003ea1225fa3e6f3b4fe82",
+  "comparisons": [
+    {
+      "sample": "synthetic",
+      "method": "gwyddion_plane",
+      "shape_yx": [
+        64,
+        80
+      ],
+      "compared_pixels": 5120,
+      "maximum_absolute_error_in_input_z_units": 0.0,
+      "maximum_error_divided_by_input_maximum_amplitude": 0.0,
+      "absolute_tolerance_in_input_z_units": 1.0679028634880909e-13,
+      "passed": true,
+      "scar_pixel_count": 0,
+      "scar_fraction": 0.0
+    },
+    {
+      "sample": "synthetic",
+      "method": "gwyddion_rows",
+      "shape_yx": [
+        64,
+        80
+      ],
+      "compared_pixels": 5120,
+      "maximum_absolute_error_in_input_z_units": 7.993605777301127e-15,
+      "maximum_error_divided_by_input_maximum_amplitude": 7.485330408415251e-16,
+      "absolute_tolerance_in_input_z_units": 1.0679028634880909e-13,
+      "passed": true,
+      "scar_pixel_count": 0,
+      "scar_fraction": 0.0
+    },
+    {
+      "sample": "synthetic",
+      "method": "gwyddion_scars",
+      "shape_yx": [
+        64,
+        80
+      ],
+      "compared_pixels": 5120,
+      "maximum_absolute_error_in_input_z_units": 7.993605777301127e-15,
+      "maximum_error_divided_by_input_maximum_amplitude": 7.485330408415251e-16,
+      "absolute_tolerance_in_input_z_units": 1.0679028634880909e-13,
+      "passed": true,
+      "scar_pixel_count": 214,
+      "scar_fraction": 0.041796875
+    },
+    {
+      "sample": "mi_topography_trace",
+      "method": "gwyddion_plane",
+      "shape_yx": [
+        512,
+        512
+      ],
+      "compared_pixels": 262144,
+      "maximum_absolute_error_in_input_z_units": 0.0,
+      "maximum_error_divided_by_input_maximum_amplitude": 0.0,
+      "absolute_tolerance_in_input_z_units": 3.1533508300781247e-21,
+      "passed": true,
+      "scar_pixel_count": 0,
+      "scar_fraction": 0.0
+    },
+    {
+      "sample": "mi_topography_trace",
+      "method": "gwyddion_rows",
+      "shape_yx": [
+        512,
+        512
+      ],
+      "compared_pixels": 262144,
+      "maximum_absolute_error_in_input_z_units": 1.0058516248644817e-21,
+      "maximum_error_divided_by_input_maximum_amplitude": 3.189786608169956e-15,
+      "absolute_tolerance_in_input_z_units": 3.1533508300781247e-21,
+      "passed": true,
+      "scar_pixel_count": 0,
+      "scar_fraction": 0.0
+    },
+    {
+      "sample": "mi_topography_trace",
+      "method": "gwyddion_scars",
+      "shape_yx": [
+        512,
+        512
+      ],
+      "compared_pixels": 262144,
+      "maximum_absolute_error_in_input_z_units": 1.0058516248644817e-21,
+      "maximum_error_divided_by_input_maximum_amplitude": 3.189786608169956e-15,
+      "absolute_tolerance_in_input_z_units": 3.1533508300781247e-21,
+      "passed": true,
+      "scar_pixel_count": 33703,
+      "scar_fraction": 0.12856674194335938
+    }
+  ],
+  "scope": "Numerical agreement with the specified Gwyddion workflow. Scar detection is not independently validated as distinguishing experimental artifacts from real structures."
+}

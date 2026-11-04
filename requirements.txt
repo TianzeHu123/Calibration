@@ -1,0 +1,6 @@
+numpy==2.2.6
+scipy==1.15.3
+Pillow==12.3.0
+matplotlib==3.10.9
+tifffile==2025.5.10
+scikit-image==0.25.2

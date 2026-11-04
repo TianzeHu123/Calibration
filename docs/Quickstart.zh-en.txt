@@ -1,0 +1,69 @@
+STM / PATTERN CONTROL · Tianze
+自动识别与中英文界面 / Automatic detection and Chinese–English UI
+
+启动 / Launch
+运行 STM_Calib_PicoLITH_2D_Auto.exe。顶部语言选项可切换“中文 / English”，默认中文。
+Tianze 位于顶部标题上方，保留四种皮肤。语言仅改变显示，不改变数值参数、中心或已有校准。
+Launch STM_Calib_PicoLITH_2D_Auto.exe. Use the top language selector for Chinese or English.
+The default is Chinese. Language changes preserve inputs, manual center and fitted calibration.
+
+操作 / Workflow
+1. 导入 STM 原始文件或图片，选择正确通道；Current 图可选 Current (Trace)。
+   Import a native STM file or raster image and select the intended channel.
+2. 导入实际用于这次写入的 PicoLITH XML。先核对图像处理与屏蔽区域。
+   Load the PicoLITH XML actually used for this calibration write. Check processing and masks.
+3. 到“03 点定位”选择“自动多算法融合”，或继续使用“二值区域中心”。
+   In 03 Detection, choose Auto: multi-method fusion or Binary centroids.
+4. 自动模式使用亮/暗极性、参考阈值和最小/最大区域面积。滑条与数值输入可调。
+   Auto mode uses explicit bright/dark polarity, a reference threshold and area limits.
+   Threshold changes run in the background; obsolete results are discarded.
+5. 在“自动识别”图检查候选：青色圈为多方法支持，绿色圈为单方法稳定，橙色叉仅供检查。
+   Cyan circles have multiple-method support; green circles have stable single-method support.
+   Orange crosses are review-only and do not enter matching. Support is not a probability.
+6. 手动点选完整计划点阵的读回中心（包括缺失位置），再点击“拟合补偿”。
+   Select the readback center of the complete planned lattice, including missing sites, then Fit.
+   The center is not the average of visible dots. Missing dots are never fabricated as observations.
+7. 检查编号、对应连线、残差和空间支持。切换算法或参数后需重新拟合。
+   Inspect indices, correspondences, residuals and spatial support. Refit after detection changes.
+8. 拟合成功后可导入任意正式点阵，通过已有模型补偿。若越界，可使用实际目标缩小选项。
+   After fitting, import a new production pattern and compensate through the existing model.
+   The actual target scaling option remains available for out-of-bounds patterns.
+9. 导出新的 PicoLITH XML 和检查报告。输入文件不会被覆盖。
+   Export a new PicoLITH XML and report. Original inputs are not overwritten.
+
+算法 / Method
+组合多个强度阈值下的连通域与多个尺度的 LoG 特征；使用局部对比、无效邻域、双方向曲率、
+候选稳定性与合并点检查。独立阈值/尺度只计一次支持，坐标不通过拟合结果反向“修饰”。
+The detector combines threshold regions and scale-normalized LoG features, with local contrast,
+valid-neighborhood, two-axis curvature, stability and merged-feature checks. Each threshold/scale
+votes once. Detection uses image evidence; fitted grid positions do not alter observed coordinates.
+Two-dimensional matching and forward-model inversion retain the existing calibration/export checks.
+
+验证结果与限制 / Evidence and limits
+合成的64点计划/26个实际亮点：只识别26个观测点，1.8 px容差下完成匹配。
+Synthetic 64-site plan / 26 actual spots: 26 observations detected; matching passed at 1.8 px.
+
+真实“测试.mi” / Current (Trace)，完整图像处理，手动中心(193.14,225.78)，同一40%门槛：
+Real 测试.mi / Current (Trace), full processing, manual center (193.14,225.78), same 40% requirement:
+                  Candidates   At 1.8 px           At 4 px
+Auto fusion       26 (+89 review) Failed            Failed; up to 18 reliable matches
+Binary, 70        66             Failed            40/64, fitted RMSE 2.4708 px
+Original peaks    105            Failed            38/64, fitted RMSE 2.6050 px
+
+对这张真实图，二值法更好。自动融合是新增可选模式，不保证每张图更好；软件不会自动放宽残差门槛。
+For this real image, binary detection performs better. Fusion is optional and is not guaranteed
+to improve every image. The software does not automatically relax the residual threshold.
+
+40%是可靠对应比例门槛，不是实际写入成功率；拟合RMSE不是物理校准精度。
+周期点阵整周期歧义仍需手动中心及对应关系核查。所有结果为离线软件验证，未经再次写入验证。
+40% is the required matched-plan fraction, not physical writing yield. Fitted RMSE is not physical
+calibration accuracy. Periodic indexing ambiguity still needs a manual anchor and review.
+All checks are offline software evidence, not a subsequent physical STM write/read experiment.
+
+算法参考 / Algorithm reference
+https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_blob.html
+
+项目验证记录 / Project verification records
+verification/auto_detection/gui_checks.json
+verification/language/language_gui_verification.json
+verification/auto_detection/release_checks.json

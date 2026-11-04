@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Cite official Gwyddion 2.60 for the executed workflow; the pinned GitHub repository is an explicitly historical third-party 2.46 mirror."
+type: software
+title: Gwyddion
+version: "2.60"
+authors:
+  - family-names: Necas
+    given-names: David
+  - family-names: Klapetek
+    given-names: Petr
+  - name: Gwyddion contributors
+url: https://gwyddion.net/
+repository-code: https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/
+license: GPL-2.0-or-later
+references:
+  - type: software
+    title: "Gwyddion historical GitHub mirror (2.46)"
+    authors:
+      - name: Gwyddion contributors
+    repository-code: https://github.com/christian-sahlmann/gwyddion
+    commit: b0a16600d36fca015c2c3aabda489ea38db0e969
+    version: "2.46"
+    license: GPL-2.0-or-later

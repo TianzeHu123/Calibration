@@ -1,0 +1,138 @@
+{
+  "name": "Gwyddion",
+  "execution_reference_version": "2.60",
+  "license": "GPL-2.0-or-later",
+  "official_tag": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/",
+  "github_mirror": "https://github.com/christian-sahlmann/gwyddion",
+  "github_mirror_version": "2.46",
+  "github_mirror_commit": "b0a16600d36fca015c2c3aabda489ea38db0e969",
+  "retrieved_utc_date": "2026-09-16",
+  "files": [
+    {
+      "path": "COPYING",
+      "upstream_path": "COPYING",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/COPYING",
+      "sha256": "0b26e28d92207199200452db39abfc3e8c18a303368455125d705f5909aec584",
+      "bytes": 18111,
+      "modified": false
+    },
+    {
+      "path": "libgwyddion__gwymath.h",
+      "upstream_path": "libgwyddion/gwymath.h",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/libgwyddion/gwymath.h",
+      "sha256": "19d0b2d014880915cafd1c72e4cab4d0cc7afe5b081b0afc9318732836bbbe08",
+      "bytes": 8685,
+      "modified": false
+    },
+    {
+      "path": "libprocess__correct-laplace.c",
+      "upstream_path": "libprocess/correct-laplace.c",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/libprocess/correct-laplace.c",
+      "sha256": "ebc9c31e7b0caf0e9711d9a0c7685f18b2c63b0b3c90e57a9886e2b9bc6e4fe9",
+      "bytes": 53903,
+      "modified": false
+    },
+    {
+      "path": "libprocess__correct.c",
+      "upstream_path": "libprocess/correct.c",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/libprocess/correct.c",
+      "sha256": "8bc7c160e7db8768fc7100212042b0dabd905d5ec753a6231b998843f9e9c170",
+      "bytes": 65311,
+      "modified": false
+    },
+    {
+      "path": "libprocess__correct.h",
+      "upstream_path": "libprocess/correct.h",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/libprocess/correct.h",
+      "sha256": "05e774ed8d7f58474b3258b9c062eec599f44a24775bd06e74f81bccc284e2cd",
+      "bytes": 7336,
+      "modified": false
+    },
+    {
+      "path": "libprocess__level.c",
+      "upstream_path": "libprocess/level.c",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/libprocess/level.c",
+      "sha256": "8c49bec2b54d4a86b44972fdd3cf092b5a5728fbb203ce6941f1e86d93cac1c9",
+      "bytes": 73051,
+      "modified": false
+    },
+    {
+      "path": "libprocess__level.h",
+      "upstream_path": "libprocess/level.h",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/libprocess/level.h",
+      "sha256": "8277e3d5632bbc9ad9f869b72842b3b93e9eb774faa0910d515225e8e36bd233",
+      "bytes": 10770,
+      "modified": false
+    },
+    {
+      "path": "mirror__COPYING",
+      "upstream_path": "COPYING",
+      "source_role": "historical_github_mirror_2_46",
+      "url": "https://raw.githubusercontent.com/christian-sahlmann/gwyddion/b0a16600d36fca015c2c3aabda489ea38db0e969/COPYING",
+      "sha256": "0b26e28d92207199200452db39abfc3e8c18a303368455125d705f5909aec584",
+      "bytes": 18111,
+      "modified": false
+    },
+    {
+      "path": "mirror__libprocess__correct.c",
+      "upstream_path": "libprocess/correct.c",
+      "source_role": "historical_github_mirror_2_46",
+      "url": "https://raw.githubusercontent.com/christian-sahlmann/gwyddion/b0a16600d36fca015c2c3aabda489ea38db0e969/libprocess/correct.c",
+      "sha256": "e2943a6b4010daed3bc760c9b5edbc7d2cd9007df31104c5aef0d27a5dce3322",
+      "bytes": 80119,
+      "modified": false
+    },
+    {
+      "path": "mirror__modules__process__level.c",
+      "upstream_path": "modules/process/level.c",
+      "source_role": "historical_github_mirror_2_46",
+      "url": "https://raw.githubusercontent.com/christian-sahlmann/gwyddion/b0a16600d36fca015c2c3aabda489ea38db0e969/modules/process/level.c",
+      "sha256": "ac638f1df03efa50fd923724f7bc278b1c11d7f438f9cc9d39d5381adc3aa750",
+      "bytes": 11589,
+      "modified": false
+    },
+    {
+      "path": "mirror__modules__process__linematch.c",
+      "upstream_path": "modules/process/linematch.c",
+      "source_role": "historical_github_mirror_2_46",
+      "url": "https://raw.githubusercontent.com/christian-sahlmann/gwyddion/b0a16600d36fca015c2c3aabda489ea38db0e969/modules/process/linematch.c",
+      "sha256": "180b7dcc7aeb634d02c65a420c60ba2b7cca18dda7399dbefbe106dfd03002f4",
+      "bytes": 39453,
+      "modified": false
+    },
+    {
+      "path": "modules__process__level.c",
+      "upstream_path": "modules/process/level.c",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/modules/process/level.c",
+      "sha256": "08f6f9a1557c78c8d42240b3d518cfb0d3f5aa8a6de6db14df17d0e133d99542",
+      "bytes": 8789,
+      "modified": false
+    },
+    {
+      "path": "modules__process__linematch.c",
+      "upstream_path": "modules/process/linematch.c",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/modules/process/linematch.c",
+      "sha256": "d621fec550cf2d5eda4039b9280224be3558bdf20565962fd88b22d91619e19c",
+      "bytes": 30377,
+      "modified": false
+    },
+    {
+      "path": "modules__process__scars.c",
+      "upstream_path": "modules/process/scars.c",
+      "source_role": "official_2_60_tag",
+      "url": "https://svn.code.sf.net/p/gwyddion/code/tags/gwyddion-2.60/modules/process/scars.c",
+      "sha256": "3ea9e58e3284bf6420b5d315552846e57bd7b2e33f2114099d15b32b0b9f5fc7",
+      "bytes": 13761,
+      "modified": false
+    }
+  ]
+}
