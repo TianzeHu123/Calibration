@@ -1,8 +1,8 @@
-# Validation / 验证记录
+# Validation
 
-[中文首页](../README.md) · [English](../README.en.md) · [测试与构建](../CONTRIBUTING.md)
+[Home](../README.md) · [中文](../README.zh-CN.md) · [Tests and builds](../CONTRIBUTING.md)
 
-## 2026-11-04 source checks / 源码上传检查
+## 2026-11-04 source checks
 
 - Environment: Windows, standalone 64-bit Python 3.12.14 with the pinned runtime requirements.
 - Command: `python -B -m unittest discover -s . -p "test_stm*.py" -v`.
@@ -10,11 +10,11 @@
 - One class containing two native Gwyddion comparison tests was skipped because its independent measured-data fixture is not distributed.
 - This is a dated local source check, not a GitHub Actions run or a new EXE/hardware test.
 
-源码检查为 169 项通过，另有 2 项原生对照测试未运行。历史完整环境中的 171 项记录与当前测试数量不同，不能将跳过项算为通过。
+The source check recorded 169 passes, with 2 native comparison tests not run. The historical record of 171 tests used the complete local environment and differs from the current count. Skipped tests must not be counted as passes.
 
 Evidence: [upload-checks.json](validation/upload-checks.json). The subsequent documentation update changes no application, test, or executable behavior.
 
-## Existing Windows executable / 既有 EXE
+## Existing Windows executable
 
 - Build date: 2026-10-15.
 - File: `STM_Calib_PicoLITH_2D_Auto.exe`.
@@ -24,22 +24,18 @@ Evidence: [upload-checks.json](validation/upload-checks.json). The subsequent do
 - The frozen executable itself was checked for startup and clean close. Feature checks used the source application.
 - Physical STM write/read validation: **not performed**.
 
-These are historical results, not newly repeated hardware or executable feature tests. The existing executable is uploaded unchanged as a Release asset.
+These are historical results, not newly repeated hardware or executable feature tests. The existing executable is uploaded unchanged as a Release asset. Upload checks are not instrument validation.
 
-以上是既有构建的历史验证记录。本次保持 EXE 原文件，不把上传检查称为实机验证。
-
-## Source snapshot / 源码快照
+## Source snapshot
 
 The six source files covered by the original release hash manifest still match: the main GUI, `stm_calibration.py`, `stm_auto_detection.py`, `stm_ui_language.py`, `stm_ui_translations.py`, and `stm_motion_ui.py`.
 
 The old manifest did not cover every shared reader/processing file. This repository also includes the currently available shared modules needed to run the app; some have later timestamps. Therefore this source snapshot is not claimed to be a complete bit-for-bit reconstruction of the executable's original build inputs.
 
-原清单覆盖的六个源码文件哈希仍一致，但未覆盖全部共享模块。本仓库包含当前可用的必要共享模块，不能据此声称完整源码集合与原 EXE 的全部构建输入一一相同。
+## Data excluded from the repository
 
-## Data excluded from the repository / 未上传的数据
+Raw STM images, experimental arrays, real-image screenshots, old program archives, local environments and the literature archive are excluded. The native-processing comparison NPZ mixes synthetic data with measured topography and is intentionally not distributed in this software upload. Its absence can cause the corresponding native-reference tests to be skipped. Skipped tests must not be counted as passes.
 
-Raw STM images, experimental arrays, real-image screenshots, old program archives, local environments and the literature archive are excluded. The native-processing comparison NPZ mixes synthetic data with measured topography and is intentionally not distributed in this software upload. Its absence can cause the corresponding native-reference tests to be skipped.
-
-普通单元测试自行生成合成输入。包含实测图的原生处理对照 NPZ 未上传，因此相关测试可能跳过；不能把这些跳过记为通过。
+The ordinary unit tests generate their own synthetic inputs.
 
 Current upload-time validation is recorded in [upload-checks.json](validation/upload-checks.json), including the runtime, test count, skips and source manifest.

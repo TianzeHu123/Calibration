@@ -1,99 +1,99 @@
-# 操作指南 / User guide
+# User guide
 
-[中文首页](../README.md) · [English workflow](../README.en.md) · [安装](INSTALLATION.md) · [算法](ALGORITHMS.md)
+[Home](../README.md) · [中文](../README.zh-CN.md) · [Installation](INSTALLATION.md) · [Algorithms](ALGORITHMS.md)
 
-## 准备输入
+## Prepare the inputs
 
-标定需要两份对应数据：**这次真正执行的 PicoLITH XML** 和 **执行后的 STM 读回图**。参考图可选。读回图支持 MI / GWY / GSF 与普通图片；正式目标可以在拟合完成后另行导入。
+Calibration requires two corresponding inputs: **the PicoLITH XML actually executed for this run** and **the STM readback image acquired afterward**. A reference image is optional. Readback inputs can be MI / GWY / GSF files or regular images; a production target can be imported separately after fitting.
 
-MI 目前支持二维 Image 的 `BINARY` / `BINARY_32`，不支持 ASCII MI 或 spectroscopy。导入 MI 时翻转行、不翻转列；`scanUp` 保留为元数据，不再重复翻转。核对读回方向，避免对已经规范化的图像再次手动翻转。
+MI support currently covers two-dimensional Image data in `BINARY` / `BINARY_32` format, not ASCII MI or spectroscopy. MI import reverses rows but not columns; `scanUp` is retained as metadata without applying another flip. Check the readback orientation to avoid manually flipping an already normalized image again.
 
-建议保存原文件，并记录扫描范围、通道、正反扫方向、读写 Bias、速度、停留、反馈和预运动设置。后续应用模型时应保持相同条件。
+Keep the original files and record the scan range, channel, trace/retrace direction, read/write bias, speed, dwell time, feedback and pre-motion settings. Use the same conditions when applying the model later.
 
-默认“共用 512×512 画布”，XML 的 X / Y 为 0–511，X 向右、Y 向下。其他像素分辨率映射到同一画布，不必手动输入 nm 尺寸。高级 nm 模式需要可信的尺寸和坐标换算，不能仅凭图像像素推断物理长度。
+The default is a shared 512×512 canvas: XML X / Y coordinates run from 0–511, with X increasing to the right and Y downward. Other pixel resolutions map to the same canvas, so no manual nm dimensions are required. Advanced nm mode requires trustworthy dimensions and coordinate conversions; image pixels alone do not establish physical lengths.
 
-## 1. 导入与处理
+## 1. Import and process
 
-1. 打开 **01 输入**，选择 STM 文件和实际写入的标定 XML。
-2. 核对数据通道。自动选择优先高度/形貌正扫，并不默认选择 Current；需要时手动选 `Current (Trace)` 或相应名称。
-3. 若输入是带边框、标尺或色条的截图，用 **框定完整扫描区** 选择整个扫描视野。不要只框点阵局部，否则会改变 XML 到图像的坐标映射。需要排除叠加文字或缺陷时使用 **添加屏蔽区**。
-4. 若 XML 含 RectArray，在高级设置核对锚点与 Row 轴；默认 **首点 / Row 沿 Y**，按行外循环展开。该展开约定与仪器实际执行顺序尚未独立核验，应与 PicoLITH 预览对照。
-5. 打开 **02 图像处理**，选择原始数据、平面校正、平面加逐行校正或完整流程。
-6. 使用完整流程时检查原图、处理图与划痕掩膜；被修复像素不作为实测点中心的依据。
+1. Open **01 Input** and select the STM file and the calibration XML actually written.
+2. Check the data channel. Automatic selection prefers forward height/topography and does not select Current by default. Select `Current (Trace)` or the corresponding channel name manually if needed.
+3. If the input is a screenshot with borders, a scale bar or a color bar, use **Select full scan region** to select the entire scan field. Do not select only a local part of the dot array: this changes the XML-to-image coordinate mapping. Use **Add exclusion** to exclude overlaid text or defects.
+4. If the XML contains RectArray elements, check the anchor and Row axis in the advanced settings. The defaults are **First point / Rows along Y**, with rows as the outer expansion loop. This expansion convention has not been independently checked against the instrument's actual execution order; compare it with the PicoLITH preview.
+5. Open **02 Processing** and select raw data, plane correction, plane plus row correction, or the full process.
+6. When using the full process, inspect the original image, processed image and scar mask. Repaired pixels are not used as evidence for measured point centers.
 
-完整流程默认逐行多项式阶数 1；划痕低阈值 0.25、高阈值 0.666、最小长度 16 px、最大宽度 4 px。它处理背景与划痕，不对 XY 坐标作几何扭曲。
+The full process uses a default row-wise polynomial degree of 1. Scar defaults are a low threshold of 0.25, high threshold of 0.666, minimum length of 16 px and maximum width of 4 px. Processing corrects the background and scars without geometrically warping XY coordinates.
 
-## 2. 定位点
+## 2. Detect points
 
-进入 **03 点定位**：
+Open **03 Detection**:
 
-| 模式 | 使用方式 |
+| Mode | How to use it |
 | --- | --- |
-| 亮峰定位（原方法） | 对明显亮斑先查看原有峰定位结果 |
-| 二值区域中心 | 选择亮/暗极性，拖动阈值滑条或输入数值，调整面积上下限 |
-| 自动多算法融合 | 组合多个阈值与 LoG 尺度；检查接受候选及仅供复核的候选 |
+| Bright peaks (original) | For distinct bright spots, first inspect the original peak-detection results |
+| Binary centroids | Select bright/dark polarity, drag the threshold slider or enter a value, and adjust the minimum and maximum areas |
+| Auto: multi-method fusion | Combines several thresholds and LoG scales; inspect both accepted and review-only candidates |
 
-二值阈值为归一化强度的 **0–100**，不是电流或高度的物理单位。默认阈值 70，面积 20–400 像素。面积是图像像素数量，会受图像分辨率影响。
+The binary threshold is normalized intensity on a **0–100** scale, not a physical current or height unit. The default threshold is 70 and the area range is 20–400 pixels. Area is a count of image pixels and therefore depends on image resolution.
 
-自动识别图中，青色圈表示多方法支持，绿色圈表示单方法稳定，橙色叉仅供检查，**不进入匹配**。支持数不是概率。软件不会按理想网格补造“观测点”。
+In the automatic-detection view, cyan circles indicate support from multiple methods, green circles indicate stable detections from one method, and orange crosses are for review only: **they are excluded from matching**. A support count is not a probability. The software does not invent "observed points" to fill an ideal grid.
 
-检查斑点是否分裂、相邻点是否合并，以及缺陷是否被误选。对 Current 图，二值区域中心可能比融合更合适；按图像证据选择。
+Check for split spots, merged neighboring spots and defects mistaken for spots. For Current images, binary centroids may work better than fusion; choose based on the image evidence.
 
-## 3. 手动中心与拟合
+## 3. Select the center manually and fit
 
-1. 使用中心选择操作，在读回图点击**完整计划点阵的对应中心**。
-2. 缺失点仍属于计划的一部分。不要将现存亮点的平均位置当成完整阵列中心。
-3. 保持默认“自动：仿射 / 正则化二次（验证后选择）”，或按误差类型选择简单模型。
-4. 点击 **拟合补偿**。
+1. Use the center-selection control and click **the corresponding center of the complete planned array** in the readback image.
+2. Missing points are still part of the plan. Do not use the mean position of the surviving bright spots as the center of the complete array.
+3. Keep the default **Auto: affine / validated quadratic**, or choose a simpler model appropriate to the error type.
+4. Click **Fit**.
 
-GUI 默认匹配搜索半径 6 px、最终内点容差 1.8 px；可靠匹配比例要求至少 40%。64 个计划点至少需要 26 个可靠对应，另外还必须满足模型可辨识和空间覆盖要求。
+The GUI defaults are a matching search radius of 6 px and a final inlier tolerance of 1.8 px. At least 40% of planned points must have reliable matches. For 64 planned points, at least 26 reliable correspondences are required, along with model identifiability and adequate spatial coverage.
 
-搜索半径用于候选对应，内点容差用于最终拟合判定，两者不是同一参数。图像尺寸不是 512×512 时，这里的 px 仍指分析图像像素。
+The search radius determines candidate correspondences; the inlier tolerance determines acceptance in the final fit. These are separate parameters. If the image is not 512×512, px here still means pixels in the analysis image.
 
-## 4. 判断拟合是否可信
+## 4. Assess whether the fit is trustworthy
 
-查看匹配编号与连线，特别是缺失行列和边缘位置。低残差也可能来自整周期错配；手动中心不能完全排除该问题。可在后续实验加入非对称标记以帮助确认身份。
+Inspect match numbers and connecting lines, especially at missing rows or columns and near the edges. A low residual can still result from matching the array one or more full periods away; selecting the center manually cannot completely rule this out. Asymmetric markers in later experiments can help establish point identities.
 
-查看模型选择、内点分布、残差与空间留出结果。二次模型需足够的空间覆盖且验证改善；强制选择二次模型仍可能被禁止导出。
+Inspect the model selection, inlier distribution, residuals and spatial holdout results. A quadratic model requires adequate spatial coverage and improved validation results. Export may still be blocked when a quadratic model is selected manually.
 
-若提示“内点不足或残差过大”，依次检查：
+If the software reports too few inliers or excessive residuals, check the following in order:
 
-1. 标定 XML 是否确为这次实际执行的文件，坐标轴和通道是否一致。
-2. 中心是否对应完整阵列，是否偏了一个或多个周期。
-3. 检测是否漏掉有效点、混入背景，或将多个斑点合并。
-4. 候选与编号确认后，再判断是否有理由手动调整内点容差；软件不会自动放宽它。
+1. Confirm that the calibration XML is the file actually executed for this run, and that the axes and channel are consistent.
+2. Check that the selected center represents the complete array and is not shifted by one or more periods.
+3. Check whether detection missed valid points, included background or merged several spots.
+4. After confirming candidates and point numbers, decide whether manually adjusting the inlier tolerance is justified. The software does not relax it automatically.
 
-既有真实图诊断中，二值阈值 70、容差 4 px 得到 40/64 对应、拟合 RMSE 约 2.4708 px；1.8 px 未通过。**这些参数仅是该样例的历史结果，不是通用推荐值或实机精度。**
+In a previous diagnosis using a real image, a binary threshold of 70 and tolerance of 4 px produced 40/64 correspondences and a fit RMSE of approximately 2.4708 px; 1.8 px did not pass. **These settings are historical results for that example, not general recommendations or instrument accuracy measurements.**
 
-更改输入、处理、定位参数或中心后，应重新拟合；切换语言和皮肤只改变显示。
+Refit after changing the inputs, processing, detection parameters or center. Changing the language or theme only changes the display.
 
-## 5. 导入正式目标并导出
+## 5. Import a production target and export
 
-1. 保留成功拟合的标定结果，进入 **04 新点阵**。
-2. 点击 **导入新点阵并生成补偿…**。支持 Point / RectArray，点数和排列可与标定阵列不同。
-3. 新目标坐标代表“希望读回的位置”。程序沿用现有模型求逆，不重新拟合标定点。
-4. 比较期望目标、补偿命令与模型预测；检查导出状态。
-5. 点击 **导出 XML**，选择新文件名。默认建议 `<目标名>_corrected.xml`，同时保存 `<目标名>_corrected.calibration.json`。
-6. 在 PicoLITH 内重新打开导出文件，核对点数、位置、点序、Colors / Operation 和写入参数。
+1. Keep the successful calibration fit and open **04 Pattern**.
+2. Click **Import & compensate new pattern…**. Point / RectArray inputs are supported; their point count and arrangement may differ from the calibration array.
+3. The new target coordinates represent the desired readback positions. The program inverts the existing model without refitting the calibration points.
+4. Compare the desired target, compensated commands and model predictions; check the export status.
+5. Click **Export XML…** and choose a new filename. The suggested default is `<target_name>_corrected.xml`; a corresponding `<target_name>_corrected.calibration.json` is saved alongside it.
+6. Reopen the exported file in PicoLITH and check the point count, positions, point order, Colors / Operation and writing parameters.
 
-若仍要校正原图案，选择“使用原图案”即可。JSON 用于追溯模型、处理和检查，当前 GUI 没有已实现的“从报告恢复完整标定会话”入口；重新启动后需要重新导入并拟合。
+To correct the original pattern instead, select **Use original pattern**. The JSON records the model, processing and checks for traceability. The current GUI has no implemented entry point for restoring a complete calibration session from a report; after restarting, import the inputs and fit again.
 
-## 6. 目标超出窗口
+## 6. Handle targets outside the window
 
-在 **04 新点阵 → 实际尺寸 / 等比例缩小** 输入百分比，或点击 **自动缩小至可导出范围**。80% 会把原始目标的宽高与间距同时变为 80%，之后重新求逆；它会改变实际写入目标尺寸。
+In **04 Pattern → Actual size / uniform scaling**, enter a percentage or click **Auto shrink to exportable range**. At 80%, the original target's width, height and spacing all become 80% of their original values before the inverse is recalculated. This changes the actual size of the writing target.
 
-缩放保持目标外接框中心，不自动平移、不裁剪。若中心本身不可达，缩小可能无解；需要调整目标 XML 位置。取整重合或空间支持不足也会阻止导出。详见 [缩放说明](STM_点阵缩放_操作说明.md)。
+Scaling preserves the center of the target's bounding box, without automatic translation or clipping. If the center itself is unreachable, shrinking may have no solution; adjust the position in the target XML. Overlapping coordinates after rounding or insufficient spatial support also block export. See the [scaling guide](STM_点阵缩放_操作说明.md).
 
-## 7. 可选漂移与预运动
+## 7. Optional drift measurement and pre-motion
 
-- **漂移测量**：导入同区域多帧图，输入真实采集时间，必要时选择非周期参考区；结果以 px / px/s 报告，不自动加入静态坐标补偿。
-- **起点预运动**：选择实际准备执行的正式 XML，设置较低 Bias、X / Y / XY、峰峰距离和次数；生成起点附近往复轨迹。低 Bias 是否不写入需实验确认。
-- 预运动改变了历史状态。标定和正式写入应使用相同预运动设置；它不等同于实时蠕变逆补偿或硬件保护。
+- **Drift:** import multiple frames of the same region, enter the actual acquisition times and select a nonperiodic reference region if needed. Results are reported in px / px/s and are not automatically added to static coordinate compensation.
+- **Pre-motion:** select the production XML you actually intend to execute, set a lower bias, X / Y / XY direction, peak-to-peak distance and cycle count, then generate a reciprocating path near the start point. Whether the lower bias avoids writing requires experimental verification.
+- Pre-motion changes the motion history. Use the same pre-motion settings for calibration and production writing. It is not equivalent to real-time inverse creep compensation or hardware protection.
 
-完整步骤见 [漂移与预运动说明](STM_漂移测量与起点预运动_操作说明.md)。
+See the [drift and pre-motion guide](STM_漂移测量与起点预运动_操作说明.md) for the complete procedure.
 
-## 8. 独立验证与保存
+## 8. Validate independently and save
 
-再次写入后，在相同读取条件下获取新的原始图像。独立计算位置误差、缺失比例和空间分布，不通过把新图扭曲到目标图来制造一致性。
+After writing again, acquire a new raw image under the same read conditions. Independently calculate position errors, the missing-point fraction and their spatial distribution. Do not create agreement by warping the new image onto the target image.
 
-保存输入、补偿 XML、JSON 报告和实际仪器参数。当前仓库测试及 GUI 检查属于软件验证；实机效果状态见 [验证记录](VALIDATION.md)。
+Save the inputs, compensated XML, JSON report and actual instrument parameters. The current repository tests and GUI checks are software validation; see the [validation record](VALIDATION.md) for the status of instrument validation.

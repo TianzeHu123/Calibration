@@ -1,28 +1,28 @@
-# STM 读回校准工作台：界面与皮肤
+# STM Readback Calibration Workbench: Interface and Appearance
 
-运行 [Release](https://github.com/TianzeHu123/Calibration/releases/latest) 中的 `STM_Calib_PicoLITH_2D_Auto.exe`，在右上角“界面皮肤 / APPEARANCE”切换外观，立即生效。当前集成版已包含本页功能。
+Run `STM_Calib_PicoLITH_2D_Auto.exe` from the latest [release](https://github.com/TianzeHu123/Calibration/releases/latest). Use **APPEARANCE** at the top right to switch themes; the change takes effect immediately. The integrated application includes the features described here.
 
-[返回首页](../README.md) · [完整操作流程](USER_GUIDE.md)
+[Home](../README.md) · [Complete workflow](USER_GUIDE.md)
 
-| 皮肤 | 外观 |
+| Theme | Appearance |
 | --- | --- |
-| 霓虹脉冲 | 深色底、青色主色、洋红点缀，默认朋克风格 |
-| 紫电夜行 | 深紫底、紫色与粉色点缀 |
-| 琥珀终端 | 炭黑底、琥珀色强调 |
-| 极地实验室 | 浅色底、蓝绿强调，适合明亮环境 |
+| Neon Pulse | Dark background, cyan primary color, and magenta accents; the default punk-style theme |
+| Violet Night | Deep purple background with violet and pink accents |
+| Amber Terminal | Charcoal background with amber accents |
+| Polar Lab | Light background with blue-green accents, suited to bright surroundings |
 
-左侧两行导航包含原有八个功能页面，右侧“图像与诊断”下拉框包含全部图像和诊断视图。二值定位、预运动等功能自动切换图像时，下拉框同步更新。拟合补偿使用强调色按钮，底部导出操作固定可见。漂移与预运动页面暂时收起静态校准的中心和模型面板，返回校准页面时恢复显示，参数保持不变。
+The two-row navigation on the left contains the original eight feature pages. The **Images & diagnostics** dropdown on the right contains all image and diagnostic views. It updates when features such as binary detection or pre-motion switch the view automatically. **Fit** uses an accent-colored button, and export controls remain visible at the bottom. The **Drift** and **Pre-motion** pages temporarily hide the static calibration center and model panels. Returning to a calibration page restores those panels without changing their settings.
 
-操作顺序：
+Workflow:
 
-1. 点击“01 输入”，导入 STM 原始文件或图片、实际写入的 PicoLITH XML。
-2. 在“02 图像处理”和“03 点定位”调整处理与二值化设置，在读回图选择点阵中心。
-3. 选择扭曲模型，点击“拟合补偿”，在右侧选择匹配、残差或数据支持范围检查结果。
-4. 校准有效后，点击“04 新点阵”导入正式目标，导出补偿 XML。
-5. 需要时进入“漂移测量”或“起点预运动”；距离和次数仍在起点预运动页调整。
+1. Open **01 Input** and import a native STM file or image and the PicoLITH XML actually used for writing.
+2. Adjust processing and binary-detection settings in **02 Processing** and **03 Detection**, then select the lattice center in the readback image.
+3. Select the distortion model and click **Fit**. Inspect correspondences, residuals, or data support in the views on the right.
+4. Once calibration is valid, open **04 Pattern**, import the production target, and export the compensated XML.
+5. Open **Drift** or **Pre-motion** when needed. Distance and cycle count are adjusted on the **Pre-motion** page.
 
-皮肤选择保存在程序旁的 `STM_appearance.json`，只保存外观名称。下次启动会恢复；目录无法写入时，本次切换仍生效。删除该文件可恢复默认外观。
+The selected theme is saved in `STM_appearance.json` beside the program; this file stores only the appearance name. The selection is restored at the next launch. If the directory is not writable, the theme change still applies for the current session. Delete the file to restore the default appearance.
 
-科学绘图区保持统一的中性背景、图像色阶和数据标记色。切换皮肤不改变原始数据、二值阈值、中心、拟合结果、补偿坐标或预运动参数，也不会向仪器发出动作。
+Scientific plots retain a consistent neutral background, image color scale, and data-marker colors. Switching themes does not change the original data, binary threshold, center, fitted results, compensated coordinates, or pre-motion parameters, and sends no commands to the instrument.
 
-本次改版属于软件界面更新，不新增硬件性能验证。
+This revision updates the software interface. It adds no hardware performance validation.

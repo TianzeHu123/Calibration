@@ -1,65 +1,65 @@
-# STM 漂移测量与起点预运动
+# STM Drift Measurement and Start Pre-motion
 
-本版在原来的二维点阵校准、任意新点阵补偿之外，增加“漂移测量”和“起点预运动”。只读取本地文件、生成 XML，不连接或运行 STM。
+This version adds drift measurement and start pre-motion to the existing 2D lattice calibration and arbitrary new-pattern compensation. It reads local files and generates XML; it does not connect to or operate the STM.
 
-使用 [Release](https://github.com/TianzeHu123/Calibration/releases/latest) 中的 `STM_Calib_PicoLITH_2D_Auto.exe`，当前集成版已包含本页功能。单文件程序在当前启动目录解包临时资源，正常关闭后清理；请从有写权限的文件夹启动。构建和验证使用项目独立 Python，没有使用或修改 Blender Python。
+Use `STM_Calib_PicoLITH_2D_Auto.exe` from the latest [release](https://github.com/TianzeHu123/Calibration/releases/latest). The integrated application includes the features described here. The single-file executable unpacks temporary resources in its launch directory and removes them on normal exit, so launch it from a writable folder. Building and verification used the project's separate Python environment; Blender Python was neither used nor modified.
 
-[返回首页](../README.md) · [完整操作流程](USER_GUIDE.md)
+[Home](../README.md) · [Complete workflow](USER_GUIDE.md)
 
-## 1. 起点附近往复运动
+## 1. Back-and-forth motion near the start point
 
-用户选择的是**在正式起点附近往复**，不是预跑整个正式图案。距离和次数都可自定义。
+This feature moves **back and forth near the production start point**; it does not traverse the entire production pattern in advance. Both distance and cycle count are configurable.
 
-1. 打开“起点预运动”，选择**实际准备执行的正式 XML**。拟合后导出的补偿 XML 会自动填入此处；设计目标 XML 与实际补偿命令 XML 要分清。
-2. 手动输入预运动 Bias。若正式首点 Bias 是 `Specified`，程序从文件读取；若是 `Unspecified`，需填写实际正式起点 Bias 参考值。`Unspecified 0` 不表示 0 V。
-3. 选择 X、Y 或 XY。X/Y 是沿一条轴往复；XY 是先 X 后 Y，每轴各往返一次作为一轮。
-4. 填写**峰峰距离**和正整数次数。峰峰距离是两个端点之间的总跨度：中心 X=150、距离=12 时，X 端点为 144 和 156。默认单位与原 XML 的共享 0–511 画布相同，不自动解释为 nm。
-5. 附近中心可留空，默认正式首点；也可输入 `x,y`。每轮最后返回正式首点。中心与首点不同会产生额外衔接段，报告会记录。
-6. 点击“生成 / 预览预运动”，检查放大的轨迹和提示。页面内容较长，可用鼠标滚轮或右侧滚动条查看按钮和结果。
-7. 导出独立预运动文件，或符合条件时导出“预运动 + 正式”文件。合并导出同时保存独立预运动 XML 和 JSON 参数记录。
-8. 在 PicoLITH 中确认颜色、Bias、点顺序及操作参数。运行前在仪器侧确认低 Bias 已设置；XML 不能保证从未知针尖位置到起点的入场过程已受到保护。
+1. Open **Pre-motion** and select **the production XML you actually intend to execute**. Compensated XML exported after fitting is filled in here automatically. Distinguish the design-target XML from the actual compensated-command XML.
+2. Enter the pre-motion Bias manually. If the first production point's Bias is `Specified`, the program reads it from the file. If it is `Unspecified`, enter the actual production start Bias as a reference. `Unspecified 0` does not mean 0 V.
+3. Select X, Y, or XY. X/Y moves back and forth along one axis. XY runs X first, then Y; one round trip on each axis constitutes one cycle.
+4. Enter the **peak-to-peak distance** and a positive integer cycle count. Peak-to-peak distance is the total span between the two endpoints: with center X=150 and distance=12, the X endpoints are 144 and 156. By default, units match the original XML's shared 0–511 canvas and are not automatically interpreted as nm.
+5. Leave the nearby center blank to use the first production point, or enter `x,y`. Each cycle ends at the first production point. A center different from that point adds connecting segments, which are recorded in the report.
+6. Click **Generate / preview pre-motion** and inspect the enlarged trajectory and messages. Use the mouse wheel or right-hand scrollbar to reach the buttons and results on this long page.
+7. Export a standalone pre-motion file or, when eligible, use **Export pre-motion + write XML…**. Combined export also saves a standalone pre-motion XML and a JSON parameter record.
+8. In PicoLITH, check colors, Bias, point order, and operation settings. Confirm on the instrument that low Bias is set before running. XML cannot guarantee protection during entry from an unknown tip position to the start point.
 
-### 参数保留与边界
+### Preserved settings and limits
 
-- 预运动继承正式首点颜色中的 Scan Speed、Pause Time 和反馈等配方，只改变预运动 Bias。
-- 预运动 Bias 须与正式 Bias 同号，且绝对值严格更小；程序不提供所谓“无写入阈值”。较低 Bias 是否不改变样品，需独立验证。
-- 此动作不包含撤针、Z 控制或碰撞保护，不是定量的蠕变逆模型。
-- 保留速度与停留配方不等于实际运动频率与任意正式图案相同；`Unspecified` 参数继承仪器当前状态，移动和切换耗时没有实测保证。
-- 合并最多使用六组颜色，优先复用相同低 Bias 配方或未被正式图案引用的颜色槽。正式图元和正式使用的颜色保持原样。
-- 正式首点 Bias 未明确指定时，合并会导致低 Bias 被继承，因此程序阻止合并。独立预运动结束后，需在仪器侧恢复正式 Bias，再执行原正式文件。
-- 坐标越界不裁剪；小数端点不自动取整改变距离，报告提示 PicoLITH 小数支持尚未验证。
-- 源文件变化后必须重新生成；不能用旧方案覆盖输入文件。
+- Pre-motion inherits Scan Speed, Pause Time, feedback, and other settings from the first production point's color recipe. It changes only the pre-motion Bias.
+- Pre-motion Bias must have the same sign as production Bias and a strictly smaller absolute value. The program provides no “no-writing threshold.” Whether lower Bias leaves the sample unchanged requires independent validation.
+- This motion includes no tip retraction, Z control, or collision protection. It is not a quantitative inverse creep model.
+- Preserving speed and dwell settings does not make the actual motion frequency equal to that of an arbitrary production pattern. `Unspecified` parameters inherit the instrument's current state; movement and switching times have no measured guarantee.
+- Combined export uses at most six color groups. It preferentially reuses an identical low-Bias recipe or a color slot not referenced by the production pattern. Production primitives and colors used by the production pattern remain unchanged.
+- If the first production point's Bias is not explicitly specified, combining files would cause it to inherit the low Bias, so the program blocks combined export. After standalone pre-motion, restore production Bias on the instrument before executing the original production file.
+- Out-of-bounds coordinates are not clipped. Fractional endpoints are not automatically rounded to alter the distance. The report states that PicoLITH support for fractional coordinates has not been verified.
+- Regenerate the plan after the source file changes. An old plan cannot overwrite the input file.
 
-**预运动改变了正式开始前的运动历史。标定写入和正式写入应使用相同的预运动设置。开启或改变预运动后，需重新核查旧标定是否适用。** 不建议把以前无预运动的补偿效果直接当作本次效果。
+**Pre-motion changes the motion history before production writing begins. Calibration writing and production writing should use the same pre-motion settings. After enabling or changing pre-motion, reassess whether the previous calibration still applies.** Do not assume that compensation results obtained without pre-motion carry over to the new conditions.
 
-## 2. 漂移测量
+## 2. Drift measurement
 
-1. 对同一区域、同通道、同读取参数重复扫描，准备至少两帧 MI、GWY、GSF 或普通图片。建议 3–5 帧用于检查趋势。
-2. 打开“漂移测量”，点击“添加图像”。按真实采集顺序导入。
-3. 选择统一通道；MI 中有 Current Trace 时优先选它，仍需核对名称与方向。
-4. 逐帧选择表格行，输入相对采集时间（秒），点击“记录时间”。首帧可设 0，其余填实际时间差。文件创建时间/修改时间不作为采集时间。
-5. 可在首帧框选非周期、稳定参考区。也可逐帧点击同一缺陷作为粗位移先验；手点先验只用于周期消歧，并非强制匹配。
-6. 点击“测量漂移”。查看红/青叠加图、XY 位移随时间曲线、失败原因及恒速检查结果。
-7. 保存 JSON 报告。改变图像、通道、时间、参考区或标记后，旧结果失效，需要重测。
+1. Repeatedly scan the same region with the same channel and readback settings. Prepare at least two MI, GWY, GSF, or ordinary image frames. Use 3–5 frames to inspect trends.
+2. Open **Drift** and click **Add images…**. Import frames in their actual acquisition order.
+3. Select a consistent channel. Prefer Current Trace when available in MI files, while checking the channel name and scan direction.
+4. Select each frame's table row, enter its relative acquisition time in seconds, and click **Record time**. The first frame can be 0; enter the actual elapsed times for the remaining frames. File creation and modification times are not used as acquisition times.
+5. Optionally select a stable, nonperiodic reference region in the first frame. You can also click the same defect in each frame to provide a coarse displacement prior. Manual priors only resolve periodic ambiguity; they do not force a match.
+6. Click **Measure drift**. Inspect the red/cyan overlay, XY displacement versus time, failure reasons, and constant-velocity checks.
+7. Save the JSON report. Changing images, channel, times, reference region, or landmarks invalidates the previous result and requires a new measurement.
 
-### 如何解释结果
+### Interpreting the results
 
-- `observed_shift_xy` 是图像特征相对首帧的位移，坐标为 X 向右、Y 向下。
-- `move_image_to_reference_shift_yx` 是应施加到后帧图像的对齐位移，顺序为 Y、X，符号与观测位移相反。
-- 两帧仅估计该时间段平均速度。三帧及以上进行共享首帧参考的留帧检查；配准通过不等于恒速预测通过。
-- 相关低、竞争峰接近或峰接触搜索边界时，不接受可信速度。周期点阵存在整周期歧义时，应改选非周期参考区或核实粗位移先验。
-- 无效像素不填成测量。图像对齐插值仅用于显示，不修改原始文件。
-- 结果单位是 px、px/s，包含读扫描、漂移、蠕变或对比变化的综合影响；不直接加入原静态补偿，不证明绝对 nm 精度。
-- 原始元数据仅检查能读取到的通道、方向、采样与扫描参数，不能证明完整实际读取协议已经一致。
+- `observed_shift_xy` is the displacement of image features relative to the first frame, with X positive to the right and Y positive downward.
+- `move_image_to_reference_shift_yx` is the alignment shift to apply to a later image. Its order is Y, X, and its sign is opposite to the observed displacement.
+- Two frames estimate only the average velocity over that interval. With three or more frames, held-out-frame checks use the same first-frame reference. Successful registration does not mean constant-velocity prediction has passed.
+- A velocity is not accepted as reliable when correlation is low, competing peaks are similar, or the peak touches the search boundary. If a periodic lattice has whole-period ambiguity, select a nonperiodic reference region or verify the coarse displacement prior.
+- Invalid pixels are not filled in as measurements. Image-alignment interpolation is for display only and does not modify the original files.
+- Results are in px and px/s and include the combined effects of read scanning, drift, creep, and contrast changes. They are not added directly to the original static compensation and do not establish absolute accuracy in nm.
+- Native metadata checks cover only the channel, direction, sampling, and scan parameters that can be read. They cannot establish that the complete physical readback protocol was identical.
 
-## 3. 推荐实验顺序
+## 3. Recommended experimental sequence
 
-先确定预运动距离、次数和低 Bias，在独立区域核实其是否改变样品。随后在固定预运动和读写参数下，写标定点阵、读取原始图、拟合二维映射。再导入新的目标点阵，导出补偿 XML，用相同预运动设置开始正式写入，并用独立原始读回图验证效果。
+First select the pre-motion distance, cycle count, and low Bias, and check in a separate region whether the motion changes the sample. Then, with fixed pre-motion and write/read settings, write a calibration lattice, acquire a native readback image, and fit the 2D mapping. Import a new target pattern, export compensated XML, and begin production writing with the same pre-motion settings. Validate the result using an independent native readback image.
 
-漂移测量用于诊断和比较当前状态；本版不会把图像位移直接当作写入误差相减。逐点时间补偿、多指数蠕变参数标定和控制器实时更新仍需实际时序、运动历史及接口验证。
+Drift measurement diagnoses and compares the current state. This version does not directly subtract image displacement as a writing error. Per-point time compensation, calibration of multi-exponential creep parameters, and real-time controller updates still require verification of actual timing, motion history, and interfaces.
 
-## 4. 实现与验证
+## 4. Implementation and validation
 
-核心代码含符号、单位、周期歧义、低 Bias 与时序边界的注释：`stm_drift.py`、`stm_preconditioning.py`、`stm_motion_ui.py`。现有静态标定与新目标求逆逻辑保持独立。
+The core files `stm_drift.py`, `stm_preconditioning.py`, and `stm_motion_ui.py` include comments on signs, units, periodic ambiguity, low Bias, and timing limits. Existing static calibration and new-target inversion logic remain separate.
 
-软件测试、界面操作及 XML 重读不等于实机验证。报告保留 `physical_write_read_validated: false`；预运动还分别记录无写入、频率匹配和蠕变改善未验证的状态。
+Software tests, UI operation, and XML round-trip checks do not constitute hardware validation. Reports retain `physical_write_read_validated: false`. Pre-motion reports also separately record that absence of writing, frequency matching, and creep improvement remain unvalidated.

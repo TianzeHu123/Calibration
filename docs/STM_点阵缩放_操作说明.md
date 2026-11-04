@@ -1,39 +1,39 @@
-# 实际点阵缩放
+# Actual Pattern Scaling
 
-运行 [Release](https://github.com/TianzeHu123/Calibration/releases/latest) 中的 `STM_Calib_PicoLITH_2D_Auto.exe`。当前集成版包含本页的缩放功能，以及四款皮肤、原始 STM 读取、二值与融合定位、新点阵补偿、漂移测量和起点预运动。源码构建后该文件位于 `dist/`。
+Run `STM_Calib_PicoLITH_2D_Auto.exe` from the latest [release](https://github.com/TianzeHu123/Calibration/releases/latest). The integrated application includes the scaling feature described here, four appearance themes, native STM import, binary and fusion detection, new-pattern compensation, drift measurement, and start pre-motion. When built from source, the executable is placed in `dist/`.
 
-[返回首页](../README.md) · [完整操作流程](USER_GUIDE.md)
+[Home](../README.md) · [Complete workflow](USER_GUIDE.md)
 
-## 操作
+## Workflow
 
-1. 按原流程导入实际写入的测试 XML 与 STM 读回图，选中心并完成拟合。即使原图案的补偿坐标越界，仍可沿用已经得到的有效校准。
-2. 进入左侧 **04 新点阵**。需要缩小原图案时保留“使用原图案”；需要正式新图案时先导入它的 XML。
-3. 在“实际尺寸 / 等比例缩小”中点击 **自动缩小至可导出范围**。也可以输入百分比，例如 `80` 表示原始目标宽度、高度和点间距都变为 80%。支持大于 0、不超过 100 的比例。
-4. 检查显示的比例，以及右侧“计划 / 补偿点”。检查通过后点击 **导出 XML**。报告同时保存原始目标、实际比例、目标中心、缩放后的目标和补偿坐标。
-5. 点击 **恢复 100%** 可回到原始尺寸。导入另一个目标 XML 或点击“使用原图案”时，也会重置为 100%，避免沿用上一图案的尺寸。
+1. Follow the calibration workflow: import the test XML actually used for writing and the STM readback image, select the center, and fit the model. An existing valid calibration remains usable even if the compensated coordinates of the original pattern exceed the bounds.
+2. Open **04 Pattern** on the left. Keep **Use original pattern** to shrink the original pattern, or import the XML for a new production pattern first.
+3. Under **Actual size / uniform scaling**, click **Auto shrink to exportable range**. You can also enter a percentage: `80` makes the original target width, height, and point spacing 80% of their original values. The percentage must be greater than 0 and no greater than 100.
+4. Check the displayed scale and the **Target / compensated points** view on the right. Once the checks pass, click **Export XML…**. The report records the original target, actual scale, target center, scaled target, and compensated coordinates.
+5. Click **Reset to 100%** to restore the original size. Importing another target XML or clicking **Use original pattern** also resets the scale to 100%, so the previous pattern's scale is not carried over.
 
-输入比例后自动重新生成补偿；临时空值、无效比例或仍越界时会禁止导出。每次基于原始 XML 计算，例如先设 80%、再设 60%，最终是原图案的 60%，不会变成 48%。
+Entering a scale automatically regenerates compensation. Export is blocked while the field is empty, the scale is invalid, or coordinates still exceed the bounds. Each calculation starts from the original XML: setting 80% and then 60% produces 60% of the original pattern, not 48%.
 
-## 缩放的含义
+## What scaling changes
 
-这是实际目标尺寸调整，会改变导出点位。设原始目标为 `p`、外接框中心为 `c`、缩放比例为 `s`，新的目标为：
+Scaling changes the actual target size and the exported point positions. For an original target `p`, bounding-box center `c`, and scale `s`, the new target is:
 
 `p_new = c + s * (p - c)`
 
-然后沿用已有的指令到读回模型 `F`，重新求逆得到 `command = F⁻¹(p_new)`。不能简单缩小补偿指令，因为非线性模型下那样会改变读回图案的形状。
+The existing command-to-readback model `F` is then inverted again to obtain `command = F⁻¹(p_new)`. Simply scaling the compensated commands would change the readback pattern's shape under a nonlinear model.
 
-目标外接框中心保持不变，与标定时手选的读回中心属于不同概念；手选中心、模型、匹配点和拟合残差均保留。原 XML 不覆盖、不裁点，点序和 Colors / Operation 参数保留。已经用于标定的测试点坐标也不缩放。
+The target's bounding-box center stays fixed. This is distinct from the readback center selected manually during calibration. The manually selected center, model, matched points, and fitted residuals are retained. The original XML is not overwritten, no points are clipped, and point order and Colors / Operation settings are preserved. The test-point coordinates already used for calibration are not scaled either.
 
-默认共享画布检查 XML 的 **0–511** 范围，包括整数导出后的坐标。自定义 nm 模式按实际坐标映射和扫描范围检查，不强制套用 0–511。
+The default shared canvas checks the XML range of **0–511**, including coordinates after integer export. Custom nm mode uses its actual coordinate mapping and scan range rather than imposing 0–511.
 
-自动缩小会搜索一个通过检查、尽量大的候选尺寸；不保证它是数学意义上的最大比例。检查包含补偿边界、取整碰撞、模型有效性、二次模型的可靠覆盖范围及回代误差。即使连续坐标在窗口内，取整后多个点重合也不能导出。
+Auto shrink searches for a large candidate size that passes the checks; it does not guarantee the mathematical maximum scale. Checks cover compensation bounds, rounding collisions, model validity, reliable coverage for quadratic models, and forward-check error. Even if continuous coordinates are inside the window, export is blocked when rounding makes multiple points coincide.
 
-若图案中心本身在不可达区域，仅缩小可能没有解；软件会说明原因，需要先调整目标 XML 的位置。不会自动平移中心，也不会把越界点压到边缘。
+If the pattern center itself is unreachable, shrinking alone may have no solution. The software explains the reason, and the target XML must be repositioned first. It does not move the center automatically or clamp out-of-bounds points to the edge.
 
-本功能只修改后续写入文件。软件检查通过不代表已经完成 STM 实际写入与读回验证。
+This feature only changes files for subsequent writing. Passing software checks does not establish that physical STM writing and readback have been validated.
 
-## 缩放功能开发阶段的历史离线检查
+## Historical offline checks during scaling development
 
-当时记录为 154 项自动测试与 11 组缩放界面检查通过，EXE 实际启动与关闭通过。使用此前的 `测试.mi` 与 `8-bits.xml`，在原有 4 px 内点容差的离线诊断设置下保留 40/64 个匹配；原图案缩放至约 53.38% 后，导出的 64 点范围为 X=251–511、Y=120–378。标定模型和手选中心未改变。此结果没有经过再次 STM 写入验证，样例原始数据未随本仓库分发；不是当前每张图的预期缩放比例。
+The development record reported 154 automated tests and 11 groups of scaling UI checks passing, plus successful executable launch and closure. Using the earlier `测试.mi` and `8-bits.xml` files with the existing 4 px inlier tolerance for offline diagnosis retained 40/64 matches. After shrinking the original pattern to approximately 53.38%, the 64 exported points spanned X=251–511 and Y=120–378. The calibration model and manually selected center were unchanged. This result was not validated by another physical STM write. The original sample data are not distributed with this repository, and 53.38% is not an expected scale for every image.
 
-当前源码上传检查与集成版 EXE 的验证范围见 [VALIDATION.md](VALIDATION.md)。
+See [VALIDATION.md](VALIDATION.md) for the scope of the current source-upload checks and integrated executable validation.
