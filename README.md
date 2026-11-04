@@ -2,91 +2,166 @@
 
 **STM / PicoLITH 二维读回校准工作台 · Tianze**
 
-**STM / PicoLITH 2D readback calibration workbench**
+[English](README.en.md) · [下载 EXE](https://github.com/TianzeHu123/Calibration/releases/latest) · [操作指南](docs/USER_GUIDE.md) · [安装与排错](docs/INSTALLATION.md) · [算法说明](docs/ALGORITHMS.md)
 
-使用已写入的计划点阵及 STM 读回图，拟合指令坐标到读回坐标的映射，再为新的目标点阵计算预补偿坐标。界面支持中文 / English、四种皮肤和手动中心参考。
+Calibration 使用**实际写入的计划点阵 + STM 读回图**建立二维映射，再为新的目标点阵计算预补偿坐标，输出 PicoLITH 可读取的 XML。适用于 PicoSPM / PicoView / PicoLITH 的离线读回校准流程。
 
-Fit a command-to-readback map from a written calibration pattern and its STM image, then invert that map to precompensate a new target pattern. The desktop UI supports Chinese / English, four themes and a manually selected readback center.
+当前目标是在**固定读取条件下，使再次读回的图案接近期望图案**。软件测试已完成，实际 STM 再写入与读回效果尚未验证。
 
-## 直接使用 / Windows executable
+![中文界面，使用合成图像展示](docs/screenshots/language_zh.png)
 
-在本私有仓库的 [Releases](https://github.com/TianzeHu123/Calibration/releases) 下载 `STM_Calib_PicoLITH_2D_Auto.exe`，双击启动。无需为 EXE 安装 Python。该附件是 2026-10-15 的既有构建，本次上传未重新打包。
+## 目录
 
-Download `STM_Calib_PicoLITH_2D_Auto.exe` from [Releases](https://github.com/TianzeHu123/Calibration/releases). Python is not required to run the executable. This is the existing 2026-10-15 build, not a rebuild made for this upload.
+- [功能与范围](#features)
+- [快速开始](#quick-start)
+- [工作流程](#workflow)
+- [输入与输出](#formats)
+- [源码运行](#source)
+- [项目结构](#structure)
+- [验证状态](#validation)
+- [文档与协作](#documentation)
+- [许可与致谢](#license)
 
-选择 Gwyddion 图像处理方案时仍需本机安装 64 位 Gwyddion。没有该软件时可先选择“原始数据（不处理）”。详见下方外部依赖。
+<a id="features"></a>
 
-Gwyddion processing requires a separate local 64-bit Gwyddion installation. Select **Raw data (no processing)** if it is unavailable.
+## 功能与范围
 
-## 功能 / Features
+| 功能 | 当前实现 |
+| --- | --- |
+| 原始 STM 数据 | MI、GWY、GSF 读取与通道选择；保留原始数据和有效像素信息 |
+| 普通图片 | JPG、PNG、单页 TIFF 等；保留高位深灰度，彩色图转换为亮度 |
+| 图像处理 | 原始数据模式；Gwyddion 平面校正、逐行校正、划痕检测与修复 |
+| 点定位 | 亮峰、可调阈值二值区域中心、多阈值与多尺度 LoG 融合 |
+| 对应关系 | 计划中心自动计算、读回中心手动点选；允许缺失点和未匹配候选 |
+| 二维形变 | 平移、XY 独立缩放、相似、仿射、正则化二次；自动比较仿射与二次模型 |
+| 新点阵补偿 | 拟合后导入不同点数、规则或不规则的 Point / RectArray 点阵，沿用已有模型求逆 |
+| 实际尺寸缩小 | 保持目标中心，等比例缩小目标后重新求逆；检查导出坐标及取整碰撞 |
+| 漂移与预运动 | 独立图像漂移测量；正式起点附近 X / Y / XY 往复轨迹生成 |
+| 界面 | 中文 / English、四种皮肤、Tianze 小标 |
 
-- 读取 PicoView/PicoSPM `.mi`、Gwyddion `.gwy/.gsf` 及常见图片格式；选择数据通道。
-- 原亮峰定位、可调阈值的二值区域中心、多阈值与多尺度 LoG 融合定位。
-- 计划中心自动计算，读回中心手动选取；允许缺失点，默认要求至少 40% 可靠对应。
-- 平移、XY 独立缩放、相似、仿射及正则化二次形变；自动模式比较模型验证结果。
-- 拟合后导入新的 PicoLITH XML 点阵，沿用已有模型生成补偿 XML；支持实际目标等比例缩小。
-- 独立漂移测量、可配置距离/次数的起点附近预运动，以及导出前的越界、碰撞和模型检查。
+本程序读取本地文件并导出文件，不连接或执行 STM。当前未实现控制器实时蠕变/迟滞补偿、自动监控采集目录或任意 PicoLITH 图元支持。
 
-Native STM/raster import; selectable channels; peak, binary and multi-method point detection; manual center anchoring; missing-point matching; 2D model fitting; inverse compensation of new targets; target scaling; drift measurement; local pre-motion; guarded XML export.
+<a id="quick-start"></a>
 
-![English interface, synthetic display](docs/screenshots/language_en_detection.png)
+## 快速开始
 
-## 操作 / Workflow
+1. 登录具有本私有仓库访问权限的 GitHub 账号，打开 [最新 Release](https://github.com/TianzeHu123/Calibration/releases/latest)。
+2. 下载 `STM_Calib_PicoLITH_2D_Auto.exe`，放在有写权限的独立文件夹中运行。**运行 EXE 无需 Python**。
+3. 如未安装 64 位 Gwyddion，在“02 图像处理”选择**原始数据（不处理）**；使用完整处理流程则需安装并配置 Gwyddion。
+4. 准备一份 STM 读回图及本次实际写入的 PicoLITH XML，按下方流程操作。
 
-1. 导入 STM 读回图，核对通道和图像处理。Import the STM image and check its channel and processing.
-2. 导入本次实际写入的 PicoLITH XML。Load the XML actually used for the calibration write.
-3. 选择定位方法，检查候选点。Select a detector and inspect the observed candidates.
-4. 点选完整计划点阵对应的读回中心，再拟合。Select the complete lattice's readback center, including missing sites, then fit.
-5. 检查匹配编号、残差、模型选择及空间支持。Review correspondences, residuals, model choice and spatial support.
-6. 导入正式目标点阵，生成补偿并导出新 XML。Import the production target, generate compensation and export a new XML.
-7. 在相同读取条件下重新写入、读回，检验实际改善。Validate by a subsequent physical write/read under the same readout conditions.
+Release 附件为 **2026-10-15 的既有构建**；2026-11-04 上传时未重新打包。下载校验、源码安装和常见错误见 [安装与排错](docs/INSTALLATION.md)。
 
-完整中英操作说明：[Quickstart.zh-en.txt](docs/Quickstart.zh-en.txt)。缩放、皮肤和预运动说明在 [docs](docs/) 中。
+<a id="workflow"></a>
 
-## 从源码运行 / Run from source
+## 工作流程
 
-使用独立的 64 位 Python 3.10 或更新版本，并包含 Tkinter。请勿使用或修改 Blender 自带的 Python。以下为 Windows PowerShell 命令：
+```mermaid
+flowchart LR
+    A["实际写入 XML"] --> C["匹配与二维拟合"]
+    B["STM 读回图"] --> P["处理、定位、手选中心"]
+    P --> C
+    C --> M["指令到读回模型 F"]
+    T["新的目标 XML"] --> I["逆解补偿 F⁻¹"]
+    M --> I
+    I --> G["范围、空间支持与取整检查"]
+    G --> X["新 XML 与 JSON 报告"]
+    X --> V["仪器写入后独立读回验证"]
+```
 
-Use a standalone 64-bit Python 3.10 or later with Tkinter, not Blender's bundled Python:
+1. **01 输入**：导入读回图和实际写入的标定 XML，核对通道。使用 Current 图时手动选择相应通道。
+2. **02 图像处理**：比较原图和处理图，检查划痕修复掩膜。
+3. **03 点定位**：选择定位方法，调节阈值与面积，检查实际候选点。
+4. **手选中心并拟合**：点选完整计划点阵对应的读回中心，包括未成功写入的位置；点击“拟合补偿”。
+5. **检查诊断**：查看匹配编号、连线、残差、模型选择和空间支持，排除整周期错配。
+6. **04 新点阵**：导入正式目标 XML；越界时可选择实际尺寸缩小，然后导出补偿文件。
+7. **实机验证**：在相同读写与预运动条件下再次写入、读回，独立评价误差。
+
+默认图像与计划共用 **512×512 画布**，XML 坐标为 **0–511**，无需输入 nm 尺寸。其他分辨率按画布映射；图像像素与 XML 单位并非始终数值相等。完整步骤见 [操作指南](docs/USER_GUIDE.md)。
+
+<a id="formats"></a>
+
+## 输入与输出
+
+| 类别 | 格式与含义 |
+| --- | --- |
+| 标定图像 | `.mi`、`.gwy`、`.gsf`；`.jpg/.jpeg`、`.png`、单页 `.tif/.tiff` 等 |
+| 标定计划 | 实际执行过的 PicoLITH `.xml`，支持 `Point` 和 `RectArray` |
+| 新目标 | 相同受支持几何类型的 XML；坐标代表**期望读回位置** |
+| 可选参考 | 参考图片；不能替代实际写入的标定 XML |
+| 补偿输出 | 默认建议文件名 `<目标名>_corrected.xml`；独立 Point，保留显式点及按所选规则展开的顺序与相关 Colors / Operation 参数 |
+| 检查报告 | 与 XML 同名的 `.calibration.json`，记录模型、匹配、处理、目标与导出检查 |
+
+MI 支持二维 Image 的 BINARY / BINARY_32；多页 TIFF 需先导出所需单帧；SXM / SPM / NID 原始格式当前不支持。默认整数导出。RectArray 展开顺序和小数坐标支持仍需在 PicoLITH 实机侧核验。详细限制见 [操作指南](docs/USER_GUIDE.md)。
+
+<a id="source"></a>
+
+## 源码运行
+
+建议使用已验证的 **Windows 64 位、独立 Python 3.12、Tkinter** 环境，不使用 Blender Python。在仓库根目录运行：
 
 ```powershell
-python -m venv ._stm_calib_env
+py -3.12 -m venv ._stm_calib_env
 .\._stm_calib_env\Scripts\python.exe -m pip install -r requirements.txt
 .\._stm_calib_env\Scripts\python.exe STM_PICOLITH_Calibration_Exe_GUI.py
 ```
 
-依赖版本来自原项目环境的包元数据。`stm_workbench/` 仅包含本应用需要的共享读取/处理模块，不是另一个完整工作台。
+如何下载源码、配置 Gwyddion、运行测试及打包：[安装与排错](docs/INSTALLATION.md)、[开发与贡献说明](CONTRIBUTING.md)。
 
-Dependency pins come from the original project's package metadata. `stm_workbench/` contains only the shared readers and processing modules needed by this application.
+<a id="structure"></a>
 
-### Gwyddion 外部依赖 / External processing dependency
+## 项目结构
 
-本程序不分发 Gwyddion DLL。相关处理通过 `ctypes` 调用已安装的 64 位 Gwyddion；可通过 `GWYDDION_HOME` 指向其安装目录或 `bin` 目录。当前自动查找路径还包括 `C:/Program Files/Gwyddion` 与 `D:/Program Files/Gwyddion`。
-
-Gwyddion DLLs are not bundled. Processing uses an installed 64-bit Gwyddion library through `ctypes`. Set `GWYDDION_HOME` to its installation or `bin` directory if necessary. See [source attribution and license](stm_workbench/third_party/gwyddion/README.md).
-
-## 测试和构建 / Tests and build
-
-```powershell
-.\._stm_calib_env\Scripts\python.exe -B -m unittest discover -s . -p "test_stm*.py" -v
-.\._stm_calib_env\Scripts\python.exe -m pip install -r requirements-build.txt
-.\build_stm_calib_exe.bat
+```text
+Calibration/
+├── STM_PICOLITH_Calibration_Exe_GUI.py  # Tkinter 桌面入口与流程
+├── stm_image_io.py                    # 原始 STM / 图片统一读取
+├── stm_calib_processing.py            # 校准用图像处理及掩膜
+├── stm_binary.py / stm_auto_detection.py
+├── stm_calibration.py / stm_nonlinear.py
+├── stm_picolith.py / stm_target_scaling.py
+├── stm_drift.py / stm_preconditioning.py / stm_motion_ui.py
+├── stm_themes.py / stm_ui_language.py / stm_ui_translations.py
+├── stm_workbench/                     # 必需的共享读取和处理模块
+├── test_stm*.py                       # 自动化测试
+├── docs/                             # 操作、算法、截图与验证记录
+├── requirements*.txt                  # 运行与构建依赖
+└── build_stm_calib_exe.bat             # Windows EXE 构建入口
 ```
 
-构建输出为 `dist/STM_Calib_PicoLITH_2D_Auto.exe`。干净仓库不包含原始实验图像及原生 Gwyddion 对照 NPZ；依赖这些文件/库的测试可能跳过，跳过不等于验证通过。当前上传检查与既有 EXE 的验证范围见 [VALIDATION.md](docs/VALIDATION.md)。
+<a id="validation"></a>
 
-Build output: `dist/STM_Calib_PicoLITH_2D_Auto.exe`. Experimental images and the native Gwyddion comparison NPZ are not included. Tests needing those files/libraries may be skipped; a skip is not a pass. See [VALIDATION.md](docs/VALIDATION.md) for the current upload checks and the historical executable's validation scope.
+## 验证状态
 
-## 结果边界 / Interpretation
+- **2026-11-04 源码检查**：Windows / Python 3.12.14 下，169 项测试通过；2 项原生 Gwyddion 对照测试因未分发实测数据夹具而未运行。
+- **既有 EXE**：历史记录包含源码功能与 GUI 检查；冻结 EXE 本身验证了启动及正常关闭。
+- **硬件效果**：尚未完成再次 STM 写入、读回验证。
 
-校准目标是在固定读取条件下使读回图案接近期望图案。默认共用 512×512 画布不构成绝对 nm 尺度标定；候选点数不是写入成功数，40% 是可靠匹配门槛，拟合 RMSE 不是实际制造精度。
+40% 是可靠匹配点占计划点的门槛，**不是写入成功率**；拟合 RMSE **不是制造精度**。共享画布也不是绝对 nm 标尺。融合定位不保证优于二值法，周期歧义仍需人工核查。详见 [验证记录](docs/VALIDATION.md) 和 [算法说明](docs/ALGORITHMS.md)。
 
-Readback consistency under a fixed protocol is the target. The shared 512×512 canvas is not an absolute nanometre calibration. Candidate count is not writing yield; 40% is the minimum matched-plan fraction, and fitted RMSE is not physical fabrication accuracy.
+<a id="documentation"></a>
 
-多算法融合并不保证优于二值法。在既有真实样例中，二值阈值 70、内点容差 4 px 得到 40/64 对应点、拟合 RMSE 约 2.4708 px；融合模式未达到匹配门槛。周期歧义仍需中心参考和人工检查。
+## 文档与协作
 
-Fusion is not guaranteed to outperform binary detection. In the existing real-image diagnostic, binary threshold 70 and a 4 px inlier tolerance gave 40/64 correspondences and fitted RMSE about 2.4708 px; fusion did not meet the matching requirement. Periodic indexing ambiguity still needs manual anchoring and review.
+| 文档 | 内容 |
+| --- | --- |
+| [操作指南](docs/USER_GUIDE.md) | 从导入、选中心、拟合到新点阵导出的完整流程 |
+| [安装与排错](docs/INSTALLATION.md) | EXE、源码、Gwyddion、启动和依赖问题 |
+| [算法说明](docs/ALGORITHMS.md) | 前向/逆向映射、匹配、模型选择及能力边界 |
+| [实际点阵缩放](docs/STM_点阵缩放_操作说明.md) | 真实尺寸缩放与边界检查 |
+| [漂移与起点预运动](docs/STM_漂移测量与起点预运动_操作说明.md) | 参数、执行顺序和报告含义 |
+| [皮肤说明](docs/STM_界面皮肤_使用说明.md) | 四种主题与设置保存 |
+| [开发与贡献](CONTRIBUTING.md) | 测试、构建、问题反馈和修改提交 |
+| [更新记录](CHANGELOG.md) | 发布与文档变更 |
 
-本仓库首次上传设为 **Private**。保留第三方源文件及其原许可证；本次整理未新增或替换第三方许可。
+可通过本仓库 [Issues](https://github.com/TianzeHu123/Calibration/issues) 提交复现步骤和已脱敏的日志。原始实验数据未随软件仓库上传。
 
-This repository is initially **private**. Third-party sources retain their existing notices and licenses; this upload does not replace them.
+<a id="license"></a>
+
+## 许可与致谢
+
+本仓库当前为 **Private**，尚未为项目整体指定新的许可证。第三方代码保留原有许可和署名，不能将本项目视为已采用 MIT 等许可证。
+
+Gwyddion 相关来源、GPL-2.0-or-later 标注、原始许可证及本地移植说明见 [第三方说明](stm_workbench/third_party/gwyddion/README.md)。数值与图像处理使用 NumPy、SciPy、scikit-image、Pillow、Matplotlib 等依赖，版本见 [requirements.txt](requirements.txt)。
+
+项目账号：[TianzeHu123](https://github.com/TianzeHu123)。

@@ -2,7 +2,9 @@
 
 本版在原来的二维点阵校准、任意新点阵补偿之外，增加“漂移测量”和“起点预运动”。只读取本地文件、生成 XML，不连接或运行 STM。
 
-使用 `dist/STM_Calib_PicoLITH_2D_Motion.exe`。单文件程序在当前启动目录解包临时资源，正常关闭后清理；请从有写权限的文件夹启动。构建和验证使用项目独立 Python，没有使用或修改 Blender Python。
+使用 [Release](https://github.com/TianzeHu123/Calibration/releases/latest) 中的 `STM_Calib_PicoLITH_2D_Auto.exe`，当前集成版已包含本页功能。单文件程序在当前启动目录解包临时资源，正常关闭后清理；请从有写权限的文件夹启动。构建和验证使用项目独立 Python，没有使用或修改 Blender Python。
+
+[返回首页](../README.md) · [完整操作流程](USER_GUIDE.md)
 
 ## 1. 起点附近往复运动
 

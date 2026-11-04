@@ -1,5 +1,19 @@
 # Validation / 验证记录
 
+[中文首页](../README.md) · [English](../README.en.md) · [测试与构建](../CONTRIBUTING.md)
+
+## 2026-11-04 source checks / 源码上传检查
+
+- Environment: Windows, standalone 64-bit Python 3.12.14 with the pinned runtime requirements.
+- Command: `python -B -m unittest discover -s . -p "test_stm*.py" -v`.
+- 169 test methods passed; zero failures or errors.
+- One class containing two native Gwyddion comparison tests was skipped because its independent measured-data fixture is not distributed.
+- This is a dated local source check, not a GitHub Actions run or a new EXE/hardware test.
+
+源码检查为 169 项通过，另有 2 项原生对照测试未运行。历史完整环境中的 171 项记录与当前测试数量不同，不能将跳过项算为通过。
+
+Evidence: [upload-checks.json](validation/upload-checks.json). The subsequent documentation update changes no application, test, or executable behavior.
+
 ## Existing Windows executable / 既有 EXE
 
 - Build date: 2026-10-15.

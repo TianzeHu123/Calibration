@@ -1,6 +1,8 @@
 # STM 读回校准工作台：界面与皮肤
 
-运行 `dist/STM_Calib_PicoLITH_2D_Skins.exe`，在右上角“界面皮肤 / APPEARANCE”切换外观，立即生效。
+运行 [Release](https://github.com/TianzeHu123/Calibration/releases/latest) 中的 `STM_Calib_PicoLITH_2D_Auto.exe`，在右上角“界面皮肤 / APPEARANCE”切换外观，立即生效。当前集成版已包含本页功能。
+
+[返回首页](../README.md) · [完整操作流程](USER_GUIDE.md)
 
 | 皮肤 | 外观 |
 | --- | --- |

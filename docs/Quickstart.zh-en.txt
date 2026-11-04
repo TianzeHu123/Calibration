@@ -64,6 +64,10 @@ All checks are offline software evidence, not a subsequent physical STM write/re
 https://scikit-image.org/docs/stable/auto_examples/features_detection/plot_blob.html
 
 项目验证记录 / Project verification records
-verification/auto_detection/gui_checks.json
-verification/language/language_gui_verification.json
-verification/auto_detection/release_checks.json
+当前仓库可读记录：docs/VALIDATION.md、docs/validation/upload-checks.json。
+Current repository records: docs/VALIDATION.md and docs/validation/upload-checks.json.
+原工作目录中的 verification/auto_detection/gui_checks.json、
+verification/language/language_gui_verification.json 和
+verification/auto_detection/release_checks.json 是历史验证文件，未包含在本源码快照。
+The original workspace's verification/*.json records are historical and are not
+included in this source snapshot. See docs/VALIDATION.md for their stated scope.
