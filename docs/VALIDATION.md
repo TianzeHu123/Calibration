@@ -35,6 +35,12 @@ LD_LIBRARY_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/li
 
 This new local result is a Linux source check. It neither replaces the historical 169-pass Windows record above nor validates a Windows EXE build, frozen application startup, GUI interaction or physical STM hardware. The executable and historical validation evidence remain unchanged.
 
+## 2026-11-05 Windows CI source regression
+
+[Push run 42018192885](https://github.com/TianzeHu123/Calibration/actions/runs/42018192885) succeeded on source commit `e45bd918727dc99d2107d48b0c2752f75dececff`. The hosted runner used Windows Server 2025 and x64 Python **3.12.10** (the version resolved for `3.12`), installed the pinned `requirements.txt`, and ran `python -B run_tests.py`.
+
+The job log records **202 methods passed, 0 failures, 0 errors**, including all 31 shared reader methods and both discovery checks. It reports `Ran 202 tests` / `OK (skipped=1)`: one class-level skip leaves the 2 native Gwyddion comparison methods unrun, because the native Gwyddion 64-bit libraries are not installed. The undistributed reference fixture is also absent. This is observed Windows source CI evidence for that commit, not an EXE build, frozen application or instrument test.
+
 ## Existing Windows executable
 
 - Build date: 2026-10-15.
