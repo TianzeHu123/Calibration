@@ -13,10 +13,12 @@ Follow the [installation guide](docs/INSTALLATION.md) to create a standalone Pyt
 Run from the repository root:
 
 ```powershell
-.\._stm_calib_env\Scripts\python.exe -B -m unittest discover -s . -p "test_stm*.py" -v
+.\._stm_calib_env\Scripts\python.exe -B run_tests.py
 ```
 
-The clean-environment result recorded on 2026-11-04 was 169 passing tests, with one class containing two native comparison tests skipped because its measured-data fixture was unavailable. Machines without the native libraries may skip additional tests. Report the actual number of tests run, failed and skipped; skipped tests do not count as passes.
+The official entry point discovers `test_*.py` recursively from the repository root, including `stm_workbench/test_data_io.py` and `stm_workbench/test_mi_reader.py`. The equivalent direct command is `python -B -m unittest discover -s . -p "test_*.py" -v`. Discovery regression tests check that all shared reader methods and the legacy STM tests remain included, without executing nested suites.
+
+The clean-environment result recorded on 2026-11-04 used the narrower `test_stm*.py` pattern: 169 passing tests, with one class containing two native comparison tests skipped because its measured-data fixture was unavailable. Machines without the native libraries may skip additional tests. Report actual passes, failures, errors and skips. A `setUpClass` skip is one unittest skip entry but can leave several methods unrun; report that distinction. Skipped tests do not count as passes.
 
 The recorded 169 passing tests are a dated local result, not a CI badge or a promise for every environment. Native-reference fixtures are not distributed. See [VALIDATION.md](docs/VALIDATION.md).
 
@@ -51,7 +53,7 @@ The build uses one-file/windowed packaging, the TIFF plugin, and `runtime_tmpdir
 4. When uploading a Release, distinguish software validation from instrument validation. Do not change the validation conclusions for a historical EXE.
 5. Preserve dependency attribution and licenses. Do not include original experimental data in the source or release assets.
 
-This repository currently has no GitHub Actions CI configured. These checks are run and recorded locally. Do not add CI or hardware-validation badges for checks that have not been performed.
+[Source regression CI](.github/workflows/tests.yml) runs on pushes, pull requests and manual dispatch using Windows and 64-bit Python 3.12. It installs `requirements.txt` and runs the same official entry point. Python's resolved patch version and installed packages are printed in the job log. Native libraries and measured-data fixtures are not installed by CI, so the corresponding comparisons may skip. This workflow validates source tests only; it does not build or launch a Windows EXE or validate physical hardware. Record observed run results separately from workflow configuration, and do not add validation badges for checks that have not been performed.
 
 ## Reporting issues
 
@@ -71,3 +73,4 @@ Create a branch and pull request for one issue at a time. Describe the problem, 
 Prefer small PRs with a concrete before/after description and relevant validation. Keep observed points independent of fitted targets, retain export gates, and do not convert software checks into claims of physical accuracy.
 
 A project-wide license has not yet been specified. See the [Gwyddion documentation](stm_workbench/third_party/gwyddion/README.md) for third-party provenance.
+

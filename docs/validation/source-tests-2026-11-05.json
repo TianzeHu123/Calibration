@@ -1,0 +1,65 @@
+{
+  "date": "2026-11-05",
+  "base_commit": "3bed681a712b15c1674bcacd9073be2e22018ab4",
+  "environment": {
+    "os": "Linux",
+    "python": "3.12.14",
+    "architecture": "x86_64",
+    "dependencies": {
+      "numpy": "2.2.6",
+      "scipy": "1.15.3",
+      "Pillow": "12.3.0",
+      "matplotlib": "3.10.9",
+      "tifffile": "2025.5.10",
+      "scikit-image": "0.25.2"
+    }
+  },
+  "command": "LD_LIBRARY_PATH=/opt/codex/runtimes/codex-primary-runtime/dependencies/python/lib MPLBACKEND=Agg ../calibration-env/bin/python -B run_tests.py",
+  "discovered_methods": 204,
+  "tests_run": 202,
+  "passed_methods": 202,
+  "failures": 0,
+  "errors": 0,
+  "unittest_skip_entries": 1,
+  "methods_not_run_due_to_class_skip": 2,
+  "skipped_class": "test_stm_calib_processing.CalibrationProcessingNativeTests",
+  "skip_reason": "当前 Gwyddion 原生处理接口需要 Windows 上的 Gwyddion 64 位安装。",
+  "fixture_note": "The independent native-reference NPZ fixture is also not distributed; the native-library check runs first.",
+  "reader_methods_passed": {
+    "stm_workbench.test_data_io": 19,
+    "stm_workbench.test_mi_reader": 12
+  },
+  "discovery_regression_methods_passed": 2,
+  "pip_check": "No broken requirements found.",
+  "scope": "Local Linux source regression only. No Windows CI result, EXE build/launch or physical STM validation is claimed.",
+  "preliminary_attempts": [
+    {
+      "command": "python -B -m unittest discover -s . -p \"test_stm*.py\" -v",
+      "tests_run": 96,
+      "passed_methods": 85,
+      "failures": 0,
+      "errors": 11,
+      "unittest_skip_entries": 1,
+      "reason": "Host interpreter could not import the required dependency set (including scikit-image/tifffile); superseded by isolated pinned environment."
+    },
+    {
+      "command": "python -B -m unittest test_stm_discovery -v (old narrow runner pattern)",
+      "tests_run": 2,
+      "passed_methods": 1,
+      "failed_methods": 1,
+      "failure_entries": 2,
+      "errors": 0,
+      "unittest_skip_entries": 0,
+      "reason": "Intentional red check: two subtests list the omitted 19+12 reader methods."
+    },
+    {
+      "command": "../calibration-env/bin/python -B run_tests.py",
+      "tests_run": 191,
+      "passed_methods": 187,
+      "failures": 0,
+      "errors": 4,
+      "unittest_skip_entries": 1,
+      "reason": "Three module import error placeholders and one method error: libtcl9tk9.0.so was outside the loader search path. Resolved by environment only."
+    }
+  ]
+}
