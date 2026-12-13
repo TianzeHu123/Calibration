@@ -1,8 +1,10 @@
 # Calibration
 
+> **内部测试版，请勿下载、安装或运行。** 仅供获准参与内测的人员使用。
+
 **STM / PicoLITH 二维读回校准工作台 · Tianze**
 
-[English](README.md) · [下载 EXE](https://github.com/TianzeHu123/Calibration/releases/latest) · [操作指南](docs/USER_GUIDE.md) · [安装与排错](docs/INSTALLATION.md) · [算法说明](docs/ALGORITHMS.md)
+[English](README.md) · [操作指南](docs/USER_GUIDE.md) · [安装与排错](docs/INSTALLATION.md) · [算法说明](docs/ALGORITHMS.md)
 
 Calibration 使用**实际写入的计划点阵 + STM 读回图**建立二维映射，再为新的目标点阵计算预补偿坐标，输出 PicoLITH 可读取的 XML。适用于 PicoSPM / PicoView / PicoLITH 的离线读回校准流程。
 
@@ -45,10 +47,9 @@ Calibration 使用**实际写入的计划点阵 + STM 读回图**建立二维映
 
 ## 快速开始
 
-1. 登录具有本私有仓库访问权限的 GitHub 账号，打开 [最新 Release](https://github.com/TianzeHu123/Calibration/releases/latest)。
-2. 下载 `STM_Calib_PicoLITH_2D_Auto.exe`，放在有写权限的独立文件夹中运行。**运行 EXE 无需 Python**。
-3. 如未安装 64 位 Gwyddion，在“02 图像处理”选择**原始数据（不处理）**；使用完整处理流程则需安装并配置 Gwyddion。
-4. 准备一份 STM 读回图及本次实际写入的 PicoLITH XML，按下方流程操作。
+1. 内测人员请使用维护者提供的构建和说明。
+2. 如未安装 64 位 Gwyddion，在“02 图像处理”选择**原始数据（不处理）**；使用完整处理流程则需安装并配置 Gwyddion。
+3. 准备一份 STM 读回图及本次实际写入的 PicoLITH XML，按下方流程操作。
 
 Release 附件为 **2026-10-15 的既有构建**；2026-11-04 上传时未重新打包。下载校验、源码安装和常见错误见 [安装与排错](docs/INSTALLATION.md)。
 
@@ -160,7 +161,7 @@ Calibration/
 
 ## 许可与致谢
 
-本仓库当前为 **Private**，尚未为项目整体指定新的许可证。第三方代码保留原有许可和署名，不能将本项目视为已采用 MIT 等许可证。
+项目作者有权授权的原创代码采用 [GPL-3.0-or-later](LICENSE)。第三方代码保留原有版权声明与许可证。内测提示不增加许可证的限制。
 
 Gwyddion 相关来源、GPL-2.0-or-later 标注、原始许可证及本地移植说明见 [第三方说明](stm_workbench/third_party/gwyddion/README.md)。数值与图像处理使用 NumPy、SciPy、scikit-image、Pillow、Matplotlib 等依赖，版本见 [requirements.txt](requirements.txt)。
 

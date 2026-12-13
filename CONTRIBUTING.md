@@ -2,7 +2,7 @@
 
 [Home](README.md) · [中文](README.zh-CN.md) · [Changelog](CHANGELOG.md)
 
-Collaborators with access to this private repository can submit issues and changes. Keep contributions focused and reproducible, preserve original data, inputs and third-party licenses, and state whether the evidence is synthetic, software-only or instrument-validated.
+Contributors can submit issues and changes. Keep contributions focused and reproducible, preserve original data, inputs and third-party licenses, and state whether the evidence is synthetic, software-only or instrument-validated.
 
 ## Environment
 
@@ -70,4 +70,4 @@ Create a branch and pull request for one issue at a time. Describe the problem, 
 
 Prefer small PRs with a concrete before/after description and relevant validation. Keep observed points independent of fitted targets, retain export gates, and do not convert software checks into claims of physical accuracy.
 
-A project-wide license has not yet been specified. See the [Gwyddion documentation](stm_workbench/third_party/gwyddion/README.md) for third-party provenance.
+Original contributions are covered by [GPL-3.0-or-later](LICENSE). See the [Gwyddion documentation](stm_workbench/third_party/gwyddion/README.md) for third-party provenance.

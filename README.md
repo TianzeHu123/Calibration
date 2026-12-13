@@ -1,8 +1,13 @@
 # Calibration
 
+> **Internal beta — please do not download, install, or run this software.**
+> This version is intended only for authorized internal testers.
+
+A desktop workbench for calibrating two-dimensional PicoLITH patterns against scanning tunneling microscopy (STM) readback images.
+
 **STM / PicoLITH 2D readback calibration workbench · Tianze**
 
-[中文](README.zh-CN.md) · [Download EXE](https://github.com/TianzeHu123/Calibration/releases/latest) · [Installation](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [Algorithms](docs/ALGORITHMS.md)
+[中文](README.zh-CN.md) · [Installation](docs/INSTALLATION.md) · [User guide](docs/USER_GUIDE.md) · [Algorithms](docs/ALGORITHMS.md)
 
 Calibration fits a two-dimensional **command-to-readback map** from an executed calibration pattern and its STM image. It then inverts that map to generate a compensated PicoLITH XML for a new target pattern.
 
@@ -36,12 +41,7 @@ The goal is consistent readback under a fixed measurement protocol. **Physical i
 
 ## Quick start
 
-1. Sign in with an account that has access to this private repository.
-2. Download `STM_Calib_PicoLITH_2D_Auto.exe` from the [latest Release](https://github.com/TianzeHu123/Calibration/releases/latest).
-3. Run it from a writable folder. Python is not required for the EXE.
-4. If 64-bit Gwyddion is unavailable, choose **Raw data (no processing)** on the processing page.
-
-The Release contains the existing **2026-10-15 build**, uploaded unchanged on 2026-11-04. See [Installation](docs/INSTALLATION.md) for checksums, source setup and troubleshooting.
+Internal testers should use the build and instructions provided by the project maintainer. If 64-bit Gwyddion is unavailable, choose **Raw data (no processing)** on the processing page.
 
 ## Workflow
 
@@ -141,7 +141,7 @@ Report reproducible issues through this repository's [Issues](https://github.com
 
 ## License and acknowledgements
 
-This repository is **private**. No new project-wide license has been assigned. Third-party sources retain their notices and licenses; do not assume an MIT or other project-wide grant.
+Original contributions to Calibration that the project authors have the right to license are licensed under the [GNU General Public License](LICENSE), version 3 or (at your option) any later version (GPL-3.0-or-later). Third-party code retains its original copyright notices and licenses. The internal beta notice is a request, not an additional license condition.
 
 The Gwyddion source attribution, GPL-2.0-or-later notices and local port details are preserved in the [third-party documentation](stm_workbench/third_party/gwyddion/README.md). Dependency versions are listed in [requirements.txt](requirements.txt).
 
